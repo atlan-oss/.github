@@ -32,9 +32,8 @@ Our decision-bench tells you which model to trust with a decision, like routing 
 
 - [decision-bench](https://github.com/atlan-oss/decision-bench): results at [decisionbench.ai](https://decisionbench.ai)
 
-The format is open. Come build it with us: 
-1. [contributing](https://github.com/atlan-oss/.github/blob/main/CONTRIBUTING.md)
-2. [security](https://github.com/atlan-oss/.github/blob/main/SECURITY.md)
+The format is open. Come build it with us: [contributing](https://github.com/atlan-oss/.github/blob/main/CONTRIBUTING.md) and  [security](https://github.com/atlan-oss/.github/blob/main/SECURITY.md)
 
 With ❤️
+
 Team Atlan
