@@ -1,6 +1,6 @@
 # Agents got a standard for tools. Context is next.
 
-Models and harnesses will keep changing. What your agents know about your work shouldn't be rewritten each time they work.
+Models and harnesses will keep changing. What your agents know about your work shouldn't have to be rewritten every time you switch to a new model or harness.
 
 Today that knowledge lives in a folder per harness and a copy per teammate.
 
@@ -32,7 +32,7 @@ Our decision-bench tells you which model to trust with a decision, like routing 
 
 - [decision-bench](https://github.com/atlan-oss/decision-bench): results at [decisionbench.ai](https://decisionbench.ai)
 
-The format is open. Come build it with us: [contributing](https://github.com/atlan-oss/.github/blob/main/CONTRIBUTING.md) and  [security](https://github.com/atlan-oss/.github/blob/main/SECURITY.md)
+The format is open. Come build it with us: [contributing](https://github.com/atlan-oss/.github/blob/main/CONTRIBUTING.md) and [security](https://github.com/atlan-oss/.github/blob/main/SECURITY.md)
 
 With ❤️
 
