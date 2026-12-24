@@ -22,7 +22,6 @@ The plugins we've published so far, for writing, search, analytics, video and mo
 3. [google-analytics-skills](https://github.com/surendranb/google-analytics-skills): 11 skills on GA4 data
 4. [salesforce-analytics](https://github.com/atlan-oss/salesforce-analytics): Salesforce pipeline reviews
 5. [video-creation-skills](https://github.com/surendranb/video-creation-skills): narrated video from a brief
-6. [plugin-template](https://github.com/atlan-oss/plugin-template): start your own
 
 <!-- TRANSFER FLIP: the four surendranb/* links above move to https://github.com/atlan-oss/<repo> after each repo transfers. -->
 
