@@ -27,6 +27,10 @@ You contribute by forking a repository, opening a pull request and responding to
 
 Outside contributors never get write access to a repository. All outside changes arrive through forks and pull requests. Only Atlan maintainers merge.
 
+## Atlan maintainers
+
+Every change goes through a pull request, but it does not need a review. In repositories with the auto-merge workflow, a pull request from a branch in the repository merges when its checks pass. Open it as a draft to hold it. To undo a change, use **Revert** on the merged pull request.
+
 ## Licensing
 
 Your contribution is licensed under the license in the repository you contribute to. Check the LICENSE file in that repository.
