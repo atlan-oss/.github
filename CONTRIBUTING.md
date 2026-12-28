@@ -29,7 +29,7 @@ Outside contributors never get write access to a repository. All outside changes
 
 ## Atlan maintainers
 
-Every change goes through a pull request, but it does not need a review. In repositories with the auto-merge workflow, a pull request from a branch in the repository merges when its checks pass. Open it as a draft to hold it. To undo a change, use **Revert** on the merged pull request.
+Every change goes through a pull request, but it does not need a review. In repositories with the auto-merge workflow, a pull request from a branch in the repository merges when its checks pass. Pull requests from bots still wait for a person. Open it as a draft to hold it. To undo a change, use **Revert** on the merged pull request.
 
 ## Licensing
 
