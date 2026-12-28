@@ -1,0 +1,68 @@
+# Merges a pull request once its checks pass, without waiting for a review.
+#
+# Applies only to branches pushed to the repository itself, which needs write
+# access. Pull requests from forks are never merged here.
+#
+# To hold a pull request, open it as a draft. To undo one, use its Revert button.
+#
+# Do not call this from a repository that releases or deploys on a push to main:
+# GitHub does not start those workflows for merges made with GITHUB_TOKEN.
+name: Auto-merge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    name: Merge when checks pass
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Wait for the other checks
+        run: |
+          set -euo pipefail
+          # Give the other workflows time to register their checks.
+          sleep 45
+          while true; do
+            # This job's own check is left out, or it would wait for itself.
+            checks=$(gh api --paginate "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
+              --jq '.check_runs[] | select(.name | endswith("Merge when checks pass") | not)
+                    | [.status, (.conclusion // "none"), .name] | @tsv')
+            statuses=$(gh api "repos/$REPO/commits/$SHA/status?per_page=100" \
+              --jq '.statuses[] | [(if .state == "pending" then "pending" else "completed" end), .state, .context] | @tsv')
+            all=$(printf '%s\n%s\n' "$checks" "$statuses" | sed '/^$/d')
+            failed=$(awk -F'\t' '$1 == "completed" && $2 !~ /^(success|neutral|skipped)$/' <<<"$all")
+            if [ -n "$failed" ]; then
+              echo "::error::Not merged because a check failed. Push a fix to try again."
+              echo "$failed"
+              exit 1
+            fi
+            waiting=$(awk -F'\t' 'NF && $1 != "completed"' <<<"$all")
+            [ -z "$waiting" ] && break
+            echo "Waiting for:"; echo "$waiting"
+            sleep 20
+          done
+      - name: Merge
+        run: gh pr merge "$PR" --repo "$REPO" --squash --match-head-commit "$SHA"
